@@ -1,3 +1,6 @@
 [submodule "zxing-cpp"]
 	path = zxing-cpp
 	url = https://github.com/zxing-cpp/zxing-cpp
+[submodule "godot-cpp"]
+	path = godot-cpp
+	url = https://github.com/godotengine/godot-cpp.git
