@@ -14,13 +14,26 @@ jobs:
           submodules: recursive
       - name: Configure and build (MSVC x86_64)
         run: |
-          cmake -S . -B build -A x64 \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON
+          cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON
           cmake --build build --config Release --parallel
       - uses: actions/upload-artifact@v4
         with:
           name: bin-windows
+          path: demo/addons/starling-qr-decoder/bin/*.dll
+
+  build-windows-arm64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure and build (MSVC ARM64)
+        run: |
+          cmake -S . -B build -A ARM64 -DCMAKE_BUILD_TYPE=Release -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON
+          cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-windows-arm64
           path: demo/addons/starling-qr-decoder/bin/*.dll
 
   build-linux:
@@ -38,6 +51,23 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: bin-linux
+          path: demo/addons/starling-qr-decoder/bin/*.so
+
+  build-linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure and build (Linux ARM64)
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON
+          cmake --build build -j 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-linux-arm64
           path: demo/addons/starling-qr-decoder/bin/*.so
 
   build-android:
@@ -64,8 +94,8 @@ jobs:
           name: bin-android-${{ matrix.abi }}
           path: demo/addons/starling-qr-decoder/bin/*.so
 
-  build-macos:
-    runs-on: macos-latest
+  build-apple:
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,17 +108,6 @@ jobs:
             -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 \
             -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON
           cmake --build build -j 3
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bin-macos
-          path: demo/addons/starling-qr-decoder/bin/*.dylib
-
-  build-ios:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
       - name: Configure and build (iOS arm64 XCFramework)
         run: |
           cmake -S . -B build \
@@ -102,11 +121,13 @@ jobs:
             -output demo/addons/starling-qr-decoder/bin/libstarling-qr-decoder.ios.release.xcframework
       - uses: actions/upload-artifact@v4
         with:
-          name: bin-ios
-          path: demo/addons/starling-qr-decoder/bin/*.xcframework
+          name: bin-macos
+          path: |
+            demo/addons/starling-qr-decoder/bin/*.dylib
+            demo/addons/starling-qr-decoder/bin/*.xcframework
 
   package-addon:
-    needs: [ build-windows, build-linux, build-android, build-macos, build-ios ]
+    needs: [ build-windows, build-linux, build-android, build-apple ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
