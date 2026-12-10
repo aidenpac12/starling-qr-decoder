@@ -1,0 +1,15 @@
+[configuration]
+entry_symbol = "zxing_library_init"
+compatibility_minimum = "4.4"
+
+[libraries]
+macos.debug = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.macos.debug.dylib"
+macos.release = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.macos.release.dylib"
+windows.debug.x86_64 = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.windows.debug.x86_64.dll"
+windows.release.x86_64 = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.windows.release.x86_64.dll"
+linux.debug.x86_64 = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.linux.debug.x86_64.so"
+linux.release.x86_64 = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.linux.release.x86_64.so"
+android.debug.arm64 = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.android.debug.arm64.so"
+android.release.arm64 = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.android.release.arm64.so"
+ios.debug.arm64 = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.ios.debug.arm64.dylib"
+ios.release.arm64 = "res://addons/starling-qr-decoder/bin/libstarling-qr-decoder.ios.release.arm64.dylib"
