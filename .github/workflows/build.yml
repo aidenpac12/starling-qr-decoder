@@ -121,6 +121,7 @@ jobs:
           xcodebuild -create-xcframework \
             -library demo/addons/starling-qr-decoder/bin/libstarling-qr-decoder.ios.release.arm64.dylib \
             -output demo/addons/starling-qr-decoder/bin/libstarling-qr-decoder.ios.release.xcframework
+          rm -f .../libstarling-qr-decoder.ios.release.arm64.dylib
       - uses: actions/upload-artifact@v4
         with:
           name: bin-macos
