@@ -102,20 +102,20 @@ jobs:
           submodules: recursive
       - name: Configure and build (macOS Universal)
         run: |
-          cmake -S . -B build \
+          cmake -S . -B build-macos \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 \
             -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON
-          cmake --build build -j 3
+          cmake --build build-macos -j 3
       - name: Configure and build (iOS arm64 XCFramework)
         run: |
-          cmake -S . -B build \
+          cmake -S . -B build-ios \
             -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
             -DCMAKE_BUILD_TYPE=Release
-          cmake --build build -j 3
+          cmake --build build-ios -j 3
           xcodebuild -create-xcframework \
             -library demo/addons/starling-qr-decoder/bin/libstarling-qr-decoder.ios.release.arm64.dylib \
             -output demo/addons/starling-qr-decoder/bin/libstarling-qr-decoder.ios.release.xcframework
