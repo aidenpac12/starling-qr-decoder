@@ -29,9 +29,47 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     ZXing::ZXing
 )
 
+if(MINGW)
+    target_link_options(${PROJECT_NAME} PRIVATE -static-libgcc -static-libstdc++)
+endif()
+
+string(TOLOWER "${CMAKE_BUILD_TYPE}" BUILD_TYPE_LOWER)
+if(NOT BUILD_TYPE_LOWER)
+    set(BUILD_TYPE_LOWER "release")
+endif()
+
+if(ANDROID)
+    set(PLATFORM_TAG "android")
+    if(ANDROID_ABI STREQUAL "arm64-v8a")
+        set(ARCH_TAG ".arm64")
+    elseif(ANDROID_ABI STREQUAL "armeabi-v7a")
+        set(ARCH_TAG ".arm32")
+    else()
+        set(ARCH_TAG ".${ANDROID_ABI}")
+    endif()
+elseif(IOS)
+    set(PLATFORM_TAG "ios")
+    set(ARCH_TAG ".arm64")
+elseif(APPLE)
+    set(PLATFORM_TAG "macos")
+    set(ARCH_TAG "")
+elseif(WIN32)
+    set(PLATFORM_TAG "windows")
+    set(ARCH_TAG ".x86_64")
+elseif(UNIX)
+    set(PLATFORM_TAG "linux")
+    set(ARCH_TAG ".x86_64")
+endif()
+
+set(BIN_DIR "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin")
+
 set_target_properties(${PROJECT_NAME} PROPERTIES
     PREFIX "lib"
     OUTPUT_NAME "${PROJECT_NAME}.${CMAKE_SYSTEM_NAME}.${CMAKE_BUILD_TYPE}"
-    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/godot-zxing/bin"
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/godot-zxing/bin"
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
+    LIBRARY_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
+    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
 )
