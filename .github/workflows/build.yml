@@ -132,6 +132,7 @@ jobs:
 
   package-addon:
     needs: [ build-windows, build-windows-arm64, build-linux, build-linux-arm64, build-android, build-apple ]
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
