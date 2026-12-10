@@ -76,7 +76,7 @@ set(BIN_DIR "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin")
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
     PREFIX "lib"
-    OUTPUT_NAME "${PROJECT_NAME}.${CMAKE_SYSTEM_NAME}.${CMAKE_BUILD_TYPE}"
+    OUTPUT_NAME "${PROJECT_NAME}.${PLATFORM_TAG}.$<LOWER_CASE:$<CONFIG>>${ARCH_TAG}"
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
     LIBRARY_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/demo/addons/starling-qr-decoder/bin"
