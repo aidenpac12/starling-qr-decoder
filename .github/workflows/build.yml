@@ -127,7 +127,7 @@ jobs:
             demo/addons/starling-qr-decoder/bin/*.xcframework
 
   package-addon:
-    needs: [ build-windows, build-linux, build-android, build-apple ]
+    needs: [ build-windows, build-windows-arm64, build-linux, build-linux-arm64, build-android, build-apple ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
