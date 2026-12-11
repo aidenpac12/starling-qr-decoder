@@ -95,7 +95,6 @@ jobs:
           path: demo/addons/starling-qr-decoder/bin/*.so
 
   build-apple:
-    if: false
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
